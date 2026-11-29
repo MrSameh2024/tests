@@ -205,16 +205,35 @@ body.gated{overflow:hidden}
 .ssh-foot .cp{width:100%;border-top:1px solid rgba(255,255,255,.15);padding-top:10px;font-size:.8rem;color:#b9c6dd;text-align:center}
 @media print{.ssh-foot .lk a{border:0;padding:0 6px;background:none;color:#14244a!important}}
 </style>
+
+<style id="ct-more">
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.tab{position:relative;text-align:left}.tab .new{position:absolute;top:-8px;right:8px;background:#e8a317;color:#14244a;font-size:.62rem;font-weight:800;border-radius:999px;padding:1px 7px;letter-spacing:.3px}
+.pane h2{margin:0 0 4px}
+.nface{font-size:clamp(4rem,12vw,9rem);line-height:1}.nbar{position:relative;width:min(92%,720px);height:34px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-top:14px}.nbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#1a7f4b,#e8a317 60%,#b3261e);transition:width .12s}.nbar b{position:absolute;top:-4px;bottom:-4px;width:4px;background:#fff;border-radius:2px}
+.stage.loud{background:#b3261e}.stage:fullscreen .nface{font-size:40vh}.stage:fullscreen .nbar{height:60px}
+.laps{columns:2;max-width:520px;margin:10px auto;font-variant-numeric:tabular-nums;font-weight:700}
+.dice{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}.die{width:clamp(90px,16vw,170px);height:clamp(90px,16vw,170px);background:#fff;color:#14244a;border-radius:22%;display:flex;align-items:center;justify-content:center;font-size:clamp(2.6rem,8vw,5.5rem);font-weight:800;box-shadow:0 8px 0 #c9d3e3}.die.roll{animation:roll .5s}@keyframes roll{0%{transform:rotate(0) scale(.8)}50%{transform:rotate(200deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}.stage:fullscreen .die{width:26vh;height:26vh;font-size:14vh}
+.wstage{background:#0d1b3d}.wwrap{position:relative;width:min(80vw,460px)}.wwrap canvas{width:100%;height:auto;display:block}.wptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:2.4rem;color:#ffd36b;text-shadow:0 2px 4px rgba(0,0,0,.4)}.stage:fullscreen .wwrap{width:min(78vh,90vw)}
+.sstage{background:#f3f7fc;color:#14244a}.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%}.team{border-radius:18px;color:#fff;padding:14px;text-align:center}.team input{font:inherit;font-weight:800;width:100%;text-align:center;background:transparent;border:0;border-bottom:2px dashed rgba(255,255,255,.5);color:#fff;font-size:1.15rem}.team .pts{font-size:clamp(3rem,8vw,6rem);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.team .pb{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.team .pb button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.92);color:#14244a;cursor:pointer}.team.lead{box-shadow:0 0 0 5px #ffd36b}.stage:fullscreen .team .pts{font-size:16vh}
+.pstage{background:#fff;color:#14244a;align-items:stretch}.pq{font-size:clamp(1.3rem,3vw,2.2rem);font-weight:800;margin-bottom:14px;text-align:center}.pbars{display:grid;gap:12px}.prow{display:grid;grid-template-columns:3.2rem 1fr 5.5rem auto;gap:10px;align-items:center}.prow .pl{width:3.2rem;height:3.2rem;border-radius:12px;color:#fff;font-weight:800;font-size:1.4rem;display:flex;align-items:center;justify-content:center}.prow .pt{height:34px;background:#eef3fa;border-radius:10px;overflow:hidden}.prow .pt i{display:block;height:100%;transition:width .3s}.prow .pv{font-weight:800;font-size:1.2rem;text-align:right;font-variant-numeric:tabular-nums}.prow .pc{display:flex;gap:4px}.prow .pc button{font:inherit;font-weight:800;border:1.5px solid #b8c9d9;background:#fff;border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer}.stage:fullscreen .pq{font-size:5vh}.stage:fullscreen .prow .pt{height:7vh}
+.bstage{background:#fff;color:#14244a;align-items:stretch;text-align:left;padding:24px}.bdate{color:#46536e;font-weight:700}.bh{margin:12px 0 6px;color:#1e6fd9}.bobj{font-size:clamp(1.3rem,2.6vw,2rem);font-weight:800;background:#fcf1dc;border-radius:12px;padding:10px 14px}.bcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bcols ul,.bcols ol{font-size:clamp(1.05rem,2vw,1.5rem);margin:0;padding-left:1.4em}.bcols li{margin:4px 0;cursor:pointer}.bcols li.done{text-decoration:line-through;color:#8a97ad}.bcols li.done::marker{color:#1a7f4b}@media(max-width:640px){.bcols{grid-template-columns:1fr}}.stage:fullscreen.bstage{font-size:1.3em;padding:5vh 6vw}
+.estage,.ststage{background:#14244a}.etitle,.sttitle{color:#ffd36b;font-weight:800;font-size:1.2rem}.eq{font-size:clamp(1.5rem,3.6vw,3rem);font-weight:800;margin-top:10px;max-width:900px}.stage:fullscreen .eq{font-size:6vh}
+.stlist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;width:min(100%,900px)}.stlist li{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;font-size:clamp(1.05rem,2.2vw,1.6rem);font-weight:700;display:flex;justify-content:space-between;gap:16px;text-align:left}.stlist li span{direction:rtl;color:#ffd36b;font-weight:600}.stage:fullscreen .stlist li{font-size:3.4vh}
+.kic{font-size:clamp(4rem,12vw,8rem);line-height:1}.kname{font-size:clamp(1.4rem,3vw,2.4rem);font-weight:800;margin-top:6px}.kdo{font-size:clamp(1rem,2vw,1.4rem);max-width:820px;margin-top:6px;color:#e6ecf7}.ksmall{font-size:clamp(2.4rem,7vw,5rem)!important;margin-top:8px;color:#ffd36b}.stage:fullscreen .kic{font-size:24vh}
+.presets button.sel{background:#14244a;color:#fff;border-color:#14244a}
+.eprint{display:none}
+@media print{body.ep *{visibility:hidden}body.ep .eprint,body.ep .eprint *{visibility:visible}body.ep .eprint{display:grid;position:absolute;left:0;top:0;width:100%;grid-template-columns:1fr 1fr;gap:10mm}.etk{border:2px dashed #14244a;border-radius:8px;padding:8mm;min-height:120mm;font-family:system-ui,sans-serif}.etk h4{margin:0 0 4mm}.etk p{font-size:13pt;font-weight:700}.etk .ln{border-bottom:1px solid #889;height:10mm}}
+</style>
 </head><body><div class="ssh-top" role="navigation" aria-label="Contact Sameh Soliman"><div class="in"><a class="em" aria-label="Email" href="mailto:s_soleman2002@yahoo.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9zM5.2 7l6.8 4.2L18.8 7H5.2z"/></svg><span>s_soleman2002@yahoo.com</span></a><a class="li" aria-label="LinkedIn" href="https://www.linkedin.com/in/sameh-mohamed-soliman-96541a116/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4V9.5z"/></svg><span>LinkedIn</span></a><a class="fb" aria-label="Facebook" href="https://www.facebook.com/SamehSolimanEdu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.4 1.5-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21h2.9z"/></svg><span>Facebook</span></a></div></div><div class="ssh-bar" role="banner"><div class="in"><a class="ssh-brand" href="https://smartstudentshub.com"><img src="data:image/png;base64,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" alt="Smart Students Hub logo"><span><b>Smart Students Hub</b><small>For Teachers · Professional Growth</small></span></a>
 <nav class="ssh-links" aria-label="Smart Students Hub links"><a href="https://smartstudentshub.com/teachers/#professional-growth">All teacher tools · كل الأدوات</a><a class="solid" href="https://smartstudentshub.com/teachers/">Teachers page · صفحة المعلمين</a></nav></div></div>
 <main><section class="card noprint">
 <div class="eyebrow">For teachers · In the classroom · أدوات الصف</div>
 <h1>Classroom Tools</h1>
 <p class="ar" style="margin:0;font-weight:600">أدوات الصف التفاعلية</p>
-<p>A timer, a random student picker, a group maker and signal cards, ready to show on the classroom screen. Use full screen for the best view.</p>
-<p class="ar">مؤقت، واختيار عشوائي للطالب، وتقسيم المجموعات، وبطاقات إشارات، جاهزة للعرض على شاشة الصف. استخدم وضع ملء الشاشة لأفضل عرض.</p>
+<p>14 ready-to-use tools for the classroom screen: timers, random pickers, groups, signals, a noise meter, a scoreboard, quick polls, a lesson board, exit tickets, sentence starters and brain breaks. Choose a tool below and use full screen for the best view.</p>
+<p class="ar">14 أداة جاهزة لشاشة الصف: مؤقتات، واختيار عشوائي، ومجموعات، وإشارات، ومقياس للضوضاء، ولوحة نقاط، وتصويت سريع، ولوحة الحصة، وبطاقات خروج، وبادئات جمل، واستراحات نشاط. اختر الأداة واستخدم ملء الشاشة لأفضل عرض.</p>
 <p class="mute">🔒 Names stay in this browser only. · الأسماء تبقى في متصفحك فقط.</p>
-<div class="tabs" role="tablist"><button type="button" class="tab on" data-t="timer">⏱️ Timer · مؤقت</button><button type="button" class="tab" data-t="pick">🎯 Random picker · اختيار عشوائي</button><button type="button" class="tab" data-t="groups">👥 Groups · المجموعات</button><button type="button" class="tab" data-t="signal">🚦 Signals · إشارات</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab on" data-t="timer">⏲️ Timer · مؤقت</button><button type="button" class="tab" data-t="pick">🎯 Random picker · اختيار عشوائي</button><button type="button" class="tab" data-t="groups">👥 Groups · المجموعات</button><button type="button" class="tab" data-t="signal">🚦 Signals · إشارات</button><button type="button" class="tab" data-t="noise"><span class="new">New</span>🔊 Noise meter · مقياس الضوضاء</button><button type="button" class="tab" data-t="watch"><span class="new">New</span>⏱️ Stopwatch · ساعة إيقاف</button><button type="button" class="tab" data-t="dice"><span class="new">New</span>🎲 Dice · النرد</button><button type="button" class="tab" data-t="wheel"><span class="new">New</span>🎡 Spinner wheel · عجلة الاختيار</button><button type="button" class="tab" data-t="score"><span class="new">New</span>🏆 Team scoreboard · لوحة نقاط الفرق</button><button type="button" class="tab" data-t="poll"><span class="new">New</span>📊 Quick poll · تصويت سريع</button><button type="button" class="tab" data-t="board"><span class="new">New</span>📋 Lesson board · لوحة الحصة</button><button type="button" class="tab" data-t="exit"><span class="new">New</span>🎫 Exit tickets · بطاقات الخروج</button><button type="button" class="tab" data-t="starters"><span class="new">New</span>💬 Sentence starters · بادئات الجمل</button><button type="button" class="tab" data-t="brk"><span class="new">New</span>🤸 Brain breaks · استراحة نشاط</button></div>
 </section>
 
 <section class="card pane" id="timer"><div class="stage" id="tStage"><div class="big2" id="tShow">05:00</div><div id="tLabel" class="tlabel">Ready · جاهز</div></div>
@@ -237,6 +256,70 @@ body.gated{overflow:hidden}
 
 <section class="card pane" id="signal" hidden><p>Click a card to show it full screen. Press Esc to close. · اضغط البطاقة لعرضها بملء الشاشة.</p>
 <div class="sigs" id="sigs"></div></section>
+
+<section class="card pane" id="noise" hidden><h2>🔊 Noise meter · مقياس الضوضاء</h2><p class="mute">Uses the microphone to show the class how loud the room is. Nothing is recorded or sent. · يستخدم الميكروفون لعرض مستوى الصوت فقط، ولا يُسجَّل أي شيء.</p>
+<div class="stage" id="nStage"><div class="nface" id="nFace">🙂</div><div class="nbar"><i id="nLvl"></i><b id="nMark"></b></div><div class="tlabel" id="nText">Press Start · اضغط ابدأ</div></div>
+<label class="lab" style="max-width:420px">Allowed level · المستوى المسموح <input type="range" id="nLim" min="10" max="90" value="55"></label>
+<div class="presets"><span class="mute">Mode · الوضع:</span><button type="button" data-nl="25">🤫 Silent · صامت</button><button type="button" data-nl="45">🗣️ Partner voices · صوت الزملاء</button><button type="button" data-nl="65">👥 Group work · عمل جماعي</button></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn" id="nGo">🎤 Start · ابدأ</button> <button type="button" class="btn ghost" id="nStop">⏹ Stop</button> <button type="button" class="btn ghost fs" data-fs="nStage">⛶ Full screen</button></div></section>
+
+<section class="card pane" id="watch" hidden><h2>⏱️ Stopwatch · ساعة إيقاف</h2><p class="mute">Time a task, a presentation or a transition, and record laps. · احسب زمن نشاط أو عرض وسجّل الأزمنة.</p>
+<div class="stage" id="wStage"><div class="big2" id="wShow">00:00.0</div><div class="tlabel" id="wLap"></div></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn" id="wGo">▶ Start / Pause · ابدأ / أوقف</button> <button type="button" class="btn ghost" id="wLapB">🏁 Lap · تسجيل</button> <button type="button" class="btn ghost" id="wReset">↺ Reset</button> <button type="button" class="btn ghost fs" data-fs="wStage">⛶ Full screen</button></div>
+<ol class="laps" id="wLaps"></ol></section>
+
+<section class="card pane" id="dice" hidden><h2>🎲 Dice · النرد</h2><p class="mute">Roll for turns, question numbers, maths games or group choices. · للأدوار وأرقام الأسئلة والألعاب.</p>
+<div class="presets"><span class="mute">Dice · عدد النرد:</span><button type="button" data-dn="1">1</button><button type="button" data-dn="2">2</button><button type="button" data-dn="3">3</button><span class="mute" style="margin-left:10px">Sides · الأوجه:</span><button type="button" data-ds="6">6</button><button type="button" data-ds="10">10</button><button type="button" data-ds="20">20</button></div>
+<div class="stage" id="dStage"><div class="dice" id="dShow"></div><div class="tlabel" id="dSum"></div></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn" id="dGo">🎲 Roll · ارمِ</button> <button type="button" class="btn ghost fs" data-fs="dStage">⛶ Full screen</button></div></section>
+
+<section class="card pane" id="wheel" hidden><h2>🎡 Spinner wheel · عجلة الاختيار</h2><p class="mute">Spin for a name, a topic, a question or a reward. · لاختيار اسم أو موضوع أو سؤال أو مكافأة.</p>
+<div class="grid"><label class="lab">Options (one per line) · الخيارات<textarea id="whItems" style="min-height:180px">Question 1
+Question 2
+Question 3
+Question 4
+Question 5
+Question 6</textarea></label>
+<div><div class="presets"><span class="mute">Quick fill · تعبئة سريعة:</span><button type="button" data-wf="pNames">Names from the picker · الأسماء</button><button type="button" data-wf="roles">Roles · أدوار</button><button type="button" data-wf="skills">Skills · مهارات</button></div><p class="mute" id="whRes"></p></div></div>
+<div class="stage wstage" id="whStage"><div class="wwrap"><canvas id="whCv" width="520" height="520"></canvas><div class="wptr">▼</div></div><div class="tlabel" id="whOut"></div></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn" id="whGo">🎡 Spin · أدِر</button> <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="whRm"> Remove the chosen option · احذف الخيار المختار</label> <button type="button" class="btn ghost fs" data-fs="whStage">⛶ Full screen</button></div></section>
+
+<section class="card pane" id="score" hidden><h2>🏆 Team scoreboard · لوحة نقاط الفرق</h2><p class="mute">Award points to teams during quizzes, games or group work. · امنح النقاط للفرق في المسابقات والعمل الجماعي.</p>
+<div class="presets"><label>Teams · عدد الفرق <input type="number" id="sN" min="2" max="8" value="4" style="width:4em"></label><button type="button" id="sSet">Set · اعتمد</button><button type="button" id="sZero">↺ Reset scores · صفّر</button></div>
+<div class="stage sstage" id="sStage"><div class="teams" id="sTeams"></div></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn ghost fs" data-fs="sStage">⛶ Full screen</button></div></section>
+
+<section class="card pane" id="poll" hidden><h2>📊 Quick poll · تصويت سريع</h2><p class="mute">Ask a question, count hands or cards for each option, and show the results live. · اطرح سؤالًا واحسب الأيدي واعرض النتائج.</p>
+<label class="lab">Question · السؤال<input type="text" id="qQ" value="Which answer is correct? · ما الإجابة الصحيحة؟"></label>
+<div class="presets"><label>Options · الخيارات <select id="qN"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></label><button type="button" id="qTF">True / False · صح / خطأ</button><button type="button" id="qAB">A B C D</button><button type="button" id="qZero">↺ Reset · صفّر</button></div>
+<div class="stage pstage" id="qStage"><div class="pq" id="qShowQ"></div><div class="pbars" id="qBars"></div></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn ghost fs" data-fs="qStage">⛶ Full screen</button></div></section>
+
+<section class="card pane" id="board" hidden><h2>📋 Lesson board · لوحة الحصة</h2><p class="mute">Show today's objective, success criteria and steps on the screen, and tick each step as you go. · اعرض هدف الحصة ومعايير النجاح والخطوات، وعلّم كل خطوة عند إنجازها.</p>
+<div class="grid"><label class="lab">Learning objective · هدف التعلم<textarea id="bObj" class="short" style="min-height:70px">Students will be able to …</textarea></label><label class="lab">Success criteria (one per line) · معايير النجاح<textarea id="bSC" class="short" style="min-height:70px">I can …
+I can …</textarea></label></div>
+<label class="lab">Lesson steps (one per line) · خطوات الحصة<textarea id="bSteps" style="min-height:110px">Starter · 5 min
+Teaching input · 10 min
+Practice · 15 min
+Plenary and exit ticket · 5 min</textarea></label>
+<div class="stage bstage" id="bStage"><div class="bdate" id="bDate"></div><h3 class="bh">🎯 Objective · الهدف</h3><div class="bobj" id="bShowObj"></div><div class="bcols"><div><h3 class="bh">✅ Success criteria · معايير النجاح</h3><ul id="bShowSC"></ul></div><div><h3 class="bh">🧭 Today's steps · خطوات اليوم</h3><ol id="bShowSteps"></ol></div></div></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn ghost fs" data-fs="bStage">⛶ Full screen</button></div></section>
+
+<section class="card pane" id="exit" hidden><h2>🎫 Exit tickets · بطاقات الخروج</h2><p class="mute">End the lesson with a quick check of learning. Pick a type, then show the prompt or print copies. · اختم الحصة بتحقق سريع من التعلم.</p>
+<div class="presets" id="eTypes"></div>
+<div class="stage estage" id="eStage"><div class="etitle" id="eTitle"></div><div class="eq" id="eShow"></div></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn" id="eGo">🔄 Another prompt · سؤال آخر</button> <button type="button" class="btn ghost" id="ePrint">🖨 Print 4 per page · اطبع</button> <button type="button" class="btn ghost fs" data-fs="eStage">⛶ Full screen</button></div>
+<div id="ePrintArea" class="eprint"></div></section>
+
+<section class="card pane" id="starters" hidden><h2>💬 Sentence starters · بادئات الجمل</h2><p class="mute">Help students speak and write in full, academic sentences. Show one category on the screen. · ساعد الطلاب على التحدث والكتابة بجمل أكاديمية كاملة.</p>
+<div class="presets" id="stCats"></div>
+<div class="stage ststage" id="stStage"><div class="sttitle" id="stTitle"></div><ul class="stlist" id="stList"></ul></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn ghost fs" data-fs="stStage">⛶ Full screen</button></div></section>
+
+<section class="card pane" id="brk" hidden><h2>🤸 Brain breaks · استراحة نشاط</h2><p class="mute">A one-minute movement or thinking break to refocus the class. Safe to do beside desks. · استراحة دقيقة واحدة للحركة أو التفكير لاستعادة التركيز.</p>
+<div class="stage" id="kStage"><div class="kic" id="kIc">🤸</div><div class="kname" id="kName">Press "New break" · اضغط «استراحة جديدة»</div><div class="kdo" id="kDo"></div><div class="big2 ksmall" id="kT"></div></div>
+<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn" id="kGo">🎲 New break · استراحة جديدة</button> <button type="button" class="btn ghost" id="kStart">▶ Start 60 s · ابدأ</button> <button type="button" class="btn ghost fs" data-fs="kStage">⛶ Full screen</button></div></section>
+
 </main><footer class="ssh-foot" id="contact"><div class="in"><div class="b"><img src="data:image/png;base64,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" alt="Smart Students Hub logo"><div><b>Smart Students Hub</b><div class="ar">منصة تعليمية لدعم الطلاب والمعلمين</div></div></div><div class="c"><p class="ct">Contact Sameh Soliman · <span dir="rtl">تواصل مع أ. سامح سليمان</span></p><div class="lk"><a class="em" href="mailto:s_soleman2002@yahoo.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9zM5.2 7l6.8 4.2L18.8 7H5.2z"/></svg>s_soleman2002@yahoo.com</a><a class="li" href="https://www.linkedin.com/in/sameh-mohamed-soliman-96541a116/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4V9.5z"/></svg>LinkedIn</a><a class="fb" href="https://www.facebook.com/SamehSolimanEdu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.4 1.5-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21h2.9z"/></svg>Facebook</a><a class="wb" href="https://smartstudentshub.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8zM12 4c.8 1.1 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.9 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3zm.8 2h3a15 15 0 0 0 1.3 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.9C8.8 5.3 8.4 6.6 8.1 8zM12 20c-.8-1.1-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.9-1.9 4zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.3 5.9c.6-1.2 1-2.5 1.3-3.9h3a8 8 0 0 1-4.3 3.9zm1.7-5.9a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/></svg>smartstudentshub.com</a></div></div><div class="cp">© 2026 Smart Students Hub · Prepared by Sameh Soliman</div></div></footer><script>(function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='ssh_ct_v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -279,7 +362,139 @@ const SIG=[['#1a7f4b','✅','Got it!','فهمت'],['#e8a317','🤔','Not sure','
 $('#sigs').innerHTML=SIG.map((s,i)=>`<button type="button" class="sig" style="background:${s[0]}" data-i="${i}"><span>${s[1]}</span><b>${s[2]}</b><b dir="rtl">${s[3]}</b></button>`).join('');
 $$('.sig').forEach(b=>b.onclick=()=>fs(b));
 })();
-</script><div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden><div class="gbox">
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='ssh_ct_more_v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fs=el=>{if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen()};
+$$('.pane .fs').forEach(b=>{if(!b.onclick)b.onclick=()=>fs($('#'+b.dataset.fs))});
+const rnd=n=>Math.floor(Math.random()*n);
+const COL=['#1e6fd9','#1a7f4b','#e8a317','#5b2a86','#b3261e','#0f7c8c','#c2185b','#14244a'];
+let actx=null;const tone=(f=880,d=.25,t=0)=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.22,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+d);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+d)}catch(e){}};
+
+/* 1 Noise meter */
+let nStream=null,nRaf=0,an=null,nOver=0;
+const nLim=$('#nLim');if(S.nLim)nLim.value=S.nLim;
+const nMark=()=>{$('#nMark').style.left=nLim.value+'%'};nMark();
+nLim.oninput=()=>{S.nLim=nLim.value;save();nMark()};
+$$('[data-nl]').forEach(b=>b.onclick=()=>{nLim.value=b.dataset.nl;nLim.oninput()});
+$('#nGo').onclick=async()=>{if(nStream)return;try{nStream=await navigator.mediaDevices.getUserMedia({audio:true});const ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(nStream);an=ac.createAnalyser();an.fftSize=1024;src.connect(an);const buf=new Uint8Array(an.fftSize);let sm=0;
+ const loop=()=>{an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const x=(v-128)/128;sum+=x*x}const rms=Math.sqrt(sum/buf.length);const lvl=Math.min(100,Math.round(rms*300));sm=sm*.8+lvl*.2;$('#nLvl').style.width=sm+'%';const lim=+nLim.value;const loud=sm>lim;nOver=loud?nOver+1:0;
+ $('#nFace').textContent=sm<lim*.6?'😊':sm<lim?'🙂':'😮';$('#nText').textContent=loud?'Too loud! Lower your voices · الصوت مرتفع، اخفضوا أصواتكم':'Great volume · مستوى ممتاز';$('#nStage').classList.toggle('loud',nOver>20);nRaf=requestAnimationFrame(loop)};loop()}
+ catch(e){$('#nText').textContent='Allow the microphone to use the meter · اسمح باستخدام الميكروفون'}};
+$('#nStop').onclick=()=>{cancelAnimationFrame(nRaf);if(nStream){nStream.getTracks().forEach(t=>t.stop());nStream=null}$('#nLvl').style.width='0';$('#nStage').classList.remove('loud');$('#nFace').textContent='🙂';$('#nText').textContent='Stopped · متوقف'};
+
+/* 2 Stopwatch */
+let wT0=0,wAcc=0,wIv=null,laps=[];
+const wfmt=ms=>{const t=Math.floor(ms/100),d=t%10,s=Math.floor(t/10)%60,m=Math.floor(t/600);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d};
+const wNow=()=>wAcc+(wIv?Date.now()-wT0:0);
+const wShow=()=>{$('#wShow').textContent=wfmt(wNow())};
+$('#wGo').onclick=()=>{if(wIv){wAcc+=Date.now()-wT0;clearInterval(wIv);wIv=null}else{wT0=Date.now();wIv=setInterval(wShow,100)}wShow()};
+$('#wLapB').onclick=()=>{if(!wNow())return;laps.push(wNow());$('#wLaps').innerHTML=laps.map((l,i)=>`<li>${wfmt(l)}${i?` <small>(+${wfmt(l-laps[i-1])})</small>`:''}</li>`).join('');$('#wLap').textContent='Lap '+laps.length+' · '+wfmt(laps[laps.length-1])};
+$('#wReset').onclick=()=>{clearInterval(wIv);wIv=null;wAcc=0;laps=[];$('#wLaps').innerHTML='';$('#wLap').textContent='';wShow()};
+
+/* 3 Dice */
+let dN=S.dN||2,dS=S.dS||6;const pip=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+const dMark=()=>{$$('[data-dn]').forEach(b=>b.classList.toggle('sel',+b.dataset.dn===dN));$$('[data-ds]').forEach(b=>b.classList.toggle('sel',+b.dataset.ds===dS))};
+const dDraw=(vals)=>{$('#dShow').innerHTML=vals.map(v=>`<div class="die roll">${dS===6?pip[v]:v}</div>`).join('');$('#dSum').textContent=vals.length>1?'Total · المجموع: '+vals.reduce((a,b)=>a+b,0):''};
+$$('[data-dn]').forEach(b=>b.onclick=()=>{dN=+b.dataset.dn;S.dN=dN;save();dMark();dDraw(Array(dN).fill(1))});
+$$('[data-ds]').forEach(b=>b.onclick=()=>{dS=+b.dataset.ds;S.dS=dS;save();dMark();dDraw(Array(dN).fill(1))});
+$('#dGo').onclick=()=>{let k=0;const iv=setInterval(()=>{dDraw([...Array(dN)].map(()=>1+rnd(dS)));if(++k>6){clearInterval(iv);tone(660,.15)}},80)};
+dMark();dDraw(Array(dN).fill(1));
+
+/* 4 Spinner wheel */
+const cv=$('#whCv'),cx=cv.getContext('2d');let ang=0,spinning=false;
+const items=()=>$('#whItems').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+if(S.wh)$('#whItems').value=S.wh;
+const draw=()=>{const it=items(),n=Math.max(it.length,1),R=250,c=260;cx.clearRect(0,0,520,520);
+ it.forEach((t,i)=>{const a0=ang+i*2*Math.PI/n,a1=a0+2*Math.PI/n;cx.beginPath();cx.moveTo(c,c);cx.arc(c,c,R,a0,a1);cx.closePath();cx.fillStyle=COL[i%COL.length];cx.fill();cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();
+ cx.save();cx.translate(c,c);cx.rotate((a0+a1)/2);cx.fillStyle='#fff';cx.font='bold '+(n>12?16:n>8?20:24)+'px Tajawal,system-ui,sans-serif';cx.textAlign='right';cx.textBaseline='middle';cx.fillText(t.length>22?t.slice(0,21)+'…':t,R-16,0);cx.restore()});
+ cx.beginPath();cx.arc(c,c,34,0,2*Math.PI);cx.fillStyle='#fff';cx.fill();cx.fillStyle='#14244a';cx.font='bold 26px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('SSH',c,c+1)};
+$('#whItems').addEventListener('input',()=>{S.wh=$('#whItems').value;save();draw()});draw();
+const FILL={roles:'Leader · قائد\nWriter · كاتب\nTimekeeper · ضابط الوقت\nReporter · متحدث\nResearcher · باحث\nChecker · مدقق',skills:'Reading · القراءة\nWriting · الكتابة\nSpeaking · التحدث\nListening · الاستماع\nGrammar · القواعد\nVocabulary · المفردات'};
+$$('[data-wf]').forEach(b=>b.onclick=()=>{const k=b.dataset.wf;let v=FILL[k];if(k==='pNames'){v=($('#pNames')||{}).value||'';if(!v.trim()){$('#whRes').textContent='Add names in the Random picker tab first. · أضف الأسماء في تبويب الاختيار العشوائي.';return}}$('#whItems').value=v;S.wh=v;save();draw();$('#whRes').textContent=''});
+$('#whGo').onclick=()=>{const it=items();if(it.length<2||spinning)return;spinning=true;$('#whOut').textContent='';const start=ang,extra=(5+Math.random()*3)*2*Math.PI,dur=4200,t0=performance.now();let lastSeg=-1;
+ const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);ang=start+extra*e;draw();const n=it.length,seg=Math.floor((((-Math.PI/2-ang)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/(2*Math.PI/n));if(seg!==lastSeg){lastSeg=seg;tone(1200,.03)}
+ if(p<1)requestAnimationFrame(step);else{spinning=false;const win=it[seg];$('#whOut').textContent='🎉 '+win;tone(880,.2);tone(1320,.3,.2);if($('#whRm').checked){const a=it.slice();a.splice(seg,1);$('#whItems').value=a.join('\n');S.wh=$('#whItems').value;save();setTimeout(draw,1200)}}};requestAnimationFrame(step)};
+
+/* 5 Scoreboard */
+let teams=S.teams||[...Array(4)].map((_,i)=>({n:'Team '+(i+1),p:0}));
+const sDraw=()=>{const mx=Math.max(...teams.map(t=>t.p));$('#sTeams').innerHTML=teams.map((t,i)=>`<div class="team${mx>0&&t.p===mx?' lead':''}" style="background:${COL[i%COL.length]}"><input value="${esc(t.n)}" data-i="${i}" aria-label="Team name"><div class="pts">${t.p}</div><div class="pb"><button data-i="${i}" data-v="-1">−1</button><button data-i="${i}" data-v="1">+1</button><button data-i="${i}" data-v="5">+5</button></div></div>`).join('');
+ $$('#sTeams input').forEach(x=>x.oninput=()=>{teams[+x.dataset.i].n=x.value;S.teams=teams;save()});
+ $$('#sTeams button').forEach(b=>b.onclick=()=>{const t=teams[+b.dataset.i];t.p=Math.max(0,t.p+ +b.dataset.v);S.teams=teams;save();if(+b.dataset.v>0)tone(+b.dataset.v>1?1046:784,.15);sDraw()})};
+$('#sN').value=teams.length;
+$('#sSet').onclick=()=>{const n=Math.min(8,Math.max(2,+$('#sN').value||4));teams=[...Array(n)].map((_,i)=>teams[i]||{n:'Team '+(i+1),p:0});S.teams=teams;save();sDraw()};
+$('#sZero').onclick=()=>{teams.forEach(t=>t.p=0);S.teams=teams;save();sDraw()};sDraw();
+
+/* 6 Quick poll */
+let pv=S.pv||[0,0,0,0],pl=S.pl||['A','B','C','D'];
+if(S.qQ)$('#qQ').value=S.qQ;
+const qDraw=()=>{const tot=pv.reduce((a,b)=>a+b,0);$('#qShowQ').textContent=$('#qQ').value;
+ $('#qBars').innerHTML=pl.map((l,i)=>{const pc=tot?Math.round(pv[i]*100/tot):0;return `<div class="prow"><div class="pl" style="background:${COL[i%COL.length]}">${esc(l)}</div><div class="pt"><i style="width:${pc}%;background:${COL[i%COL.length]}"></i></div><div class="pv">${pv[i]} · ${pc}%</div><div class="pc"><button data-i="${i}" data-v="-1" aria-label="minus">−</button><button data-i="${i}" data-v="1" aria-label="plus">+</button></div></div>`}).join('')+`<div class="mute" style="text-align:center">Total votes · مجموع الأصوات: ${tot}</div>`;
+ $$('#qBars button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;pv[i]=Math.max(0,pv[i]+ +b.dataset.v);S.pv=pv;save();qDraw()})};
+const setOpts=a=>{pl=a;pv=a.map(()=>0);S.pl=pl;S.pv=pv;save();qDraw()};
+$('#qN').onchange=()=>setOpts('ABCDE'.slice(0,+$('#qN').value).split(''));
+$('#qTF').onclick=()=>setOpts(['✔','✘']);$('#qAB').onclick=()=>{$('#qN').value='4';setOpts(['A','B','C','D'])};
+$('#qZero').onclick=()=>{pv=pl.map(()=>0);S.pv=pv;save();qDraw()};
+$('#qQ').addEventListener('input',()=>{S.qQ=$('#qQ').value;save();qDraw()});qDraw();
+
+/* 7 Lesson board */
+['bObj','bSC','bSteps'].forEach(k=>{if(S[k])$('#'+k).value=S[k];$('#'+k).addEventListener('input',()=>{S[k]=$('#'+k).value;save();bDraw()})});
+let bDone=S.bDone||{};
+const lines=k=>$('#'+k).value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+const bDraw=()=>{$('#bDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#bShowObj').textContent=$('#bObj').value;
+ $('#bShowSC').innerHTML=lines('bSC').map(x=>`<li>${esc(x)}</li>`).join('');
+ $('#bShowSteps').innerHTML=lines('bSteps').map((x,i)=>`<li data-i="${i}" class="${bDone[i]?'done':''}" title="Click to tick · اضغط للتعليم">${esc(x)}</li>`).join('');
+ $$('#bShowSteps li').forEach(li=>li.onclick=()=>{bDone[li.dataset.i]=!bDone[li.dataset.i];S.bDone=bDone;save();bDraw()})};bDraw();
+
+/* 8 Exit tickets */
+const ET={'3-2-1':['3 things you learned today, 2 questions you still have, 1 thing you found interesting.','3 أشياء تعلمتها، 2 سؤالان لديك، 1 شيء أثار اهتمامك.'],
+'Summary':['Summarise today\'s lesson in one sentence of no more than 15 words.','لخّص درس اليوم في جملة واحدة لا تزيد عن 15 كلمة.','Explain today\'s main idea to a friend who was absent.','اشرح الفكرة الرئيسة لزميل غاب عن الحصة.'],
+'Check':['Write one example that shows you understood today\'s objective.','اكتب مثالًا يُظهر أنك فهمت هدف اليوم.','Correct this sentence and explain the rule you used.','صحّح الجملة واشرح القاعدة التي استخدمتها.','What is the most common mistake people make with today\'s topic?','ما الخطأ الأكثر شيوعًا في موضوع اليوم؟'],
+'Self-rate':['Rate your understanding from 1 to 4 and explain why.','قيّم فهمك من 1 إلى 4 ووضّح السبب.','What was easy today? What was difficult? What will you do about it?','ما السهل اليوم؟ وما الصعب؟ وماذا ستفعل حياله؟'],
+'Connect':['How does today\'s lesson connect to something you already knew?','كيف يرتبط درس اليوم بشيء تعرفه مسبقًا؟','Where could you use today\'s learning outside school?','أين يمكنك استخدام ما تعلمته اليوم خارج المدرسة؟'],
+'Next step':['Write one question you want answered next lesson.','اكتب سؤالًا تريد الإجابة عنه في الحصة القادمة.','What do you need to practise more before the test?','ماذا تحتاج أن تتدرب عليه أكثر قبل الاختبار؟']};
+const ETAR={'3-2-1':'3-2-1','Summary':'تلخيص','Check':'تحقق من الفهم','Self-rate':'تقييم ذاتي','Connect':'ربط','Next step':'الخطوة التالية'};
+let eK=S.eK||'3-2-1',eI=0;
+$('#eTypes').innerHTML=Object.keys(ET).map(k=>`<button type="button" data-ek="${k}">${k} · ${ETAR[k]}</button>`).join('');
+const eDraw=()=>{$$('[data-ek]').forEach(b=>b.classList.toggle('sel',b.dataset.ek===eK));const a=ET[eK],n=a.length/2;eI=eI%n;$('#eTitle').textContent='🎫 Exit ticket · بطاقة خروج — '+eK+' · '+ETAR[eK];$('#eShow').innerHTML=esc(a[eI*2])+'<br><span dir="rtl" style="color:#ffd36b;font-weight:700">'+esc(a[eI*2+1])+'</span>'};
+$$('[data-ek]').forEach(b=>b.onclick=()=>{eK=b.dataset.ek;eI=0;S.eK=eK;save();eDraw()});
+$('#eGo').onclick=()=>{eI++;eDraw()};
+$('#ePrint').onclick=()=>{const a=ET[eK],n=a.length/2,i=eI%n;$('#ePrintArea').innerHTML=[0,1,2,3].map(()=>`<div class="etk"><h4>Exit ticket · بطاقة خروج</h4><div>Name · الاسم: ____________ &nbsp; Date: ______</div><p>${esc(a[i*2])}</p><p dir="rtl">${esc(a[i*2+1])}</p>${'<div class="ln"></div>'.repeat(6)}</div>`).join('');document.body.classList.add('ep');window.print();setTimeout(()=>document.body.classList.remove('ep'),500)};
+eDraw();
+
+/* 9 Sentence starters */
+const ST={'Agreeing':[['I agree with … because …','أتفق مع … لأن …'],['I would like to add that …','أود أن أضيف أن …'],['Building on what … said, …','بناءً على ما قاله …، …'],['That is a good point, and …','هذه نقطة جيدة، كما أن …']],
+'Disagreeing':[['I see your point, but …','أفهم وجهة نظرك، لكن …'],['I respectfully disagree because …','أختلف معك باحترام لأن …'],['Have you considered …?','هل فكّرت في …؟'],['Another way to look at it is …','طريقة أخرى للنظر إليها هي …']],
+'Explaining':[['In my opinion, …','في رأيي، …'],['The evidence shows that …','تُظهر الأدلة أن …'],['For example, …','على سبيل المثال، …'],['This means that …','هذا يعني أن …']],
+'Asking':[['Could you explain what you mean by …?','هل يمكنك توضيح ما تقصده بـ …؟'],['Why do you think …?','لماذا تعتقد أن …؟'],['What would happen if …?','ماذا سيحدث لو …؟'],['Can you give an example of …?','هل يمكنك إعطاء مثال على …؟']],
+'Comparing':[['… is similar to … because …','… يشبه … لأن …'],['… is different from … because …','… يختلف عن … لأن …'],['On the other hand, …','من ناحية أخرى، …'],['Both … and … have …','كلٌّ من … و… لديهما …']],
+'Concluding':[['To sum up, …','خلاصة القول، …'],['The most important point is …','أهم نقطة هي …'],['Overall, I think …','بشكل عام، أعتقد أن …'],['Today I learned that …','تعلمت اليوم أن …']]};
+const STAR={'Agreeing':'الموافقة','Disagreeing':'الاعتراض','Explaining':'الشرح والتعليل','Asking':'طرح الأسئلة','Comparing':'المقارنة','Concluding':'الاستنتاج'};
+let stK=S.stK||'Agreeing';
+$('#stCats').innerHTML=Object.keys(ST).map(k=>`<button type="button" data-st="${k}">${k} · ${STAR[k]}</button>`).join('');
+const stDraw=()=>{$$('[data-st]').forEach(b=>b.classList.toggle('sel',b.dataset.st===stK));$('#stTitle').textContent='💬 '+stK+' · '+STAR[stK];$('#stList').innerHTML=ST[stK].map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')};
+$$('[data-st]').forEach(b=>b.onclick=()=>{stK=b.dataset.st;S.stK=stK;save();stDraw()});stDraw();
+
+/* 10 Brain breaks */
+const BB=[['🙆','Stretch and reach','تمدّد وارتفع','Stand up, reach for the ceiling for 10 seconds, then touch your toes. Repeat 3 times.','قف ومدّ يديك نحو السقف 10 ثوانٍ، ثم المس أصابع قدميك. كرّر 3 مرات.'],
+['🌬️','Box breathing','التنفس المربع','Breathe in for 4, hold for 4, breathe out for 4, hold for 4. Repeat slowly.','شهيق 4 ثوانٍ، احبس 4، زفير 4، احبس 4. كرّر ببطء.'],
+['✋','Count and clap','عُدّ وصفّق','Count to 20 as a class. Clap on every multiple of 3 instead of saying the number.','عدّوا حتى 20، وصفّقوا بدل كل عدد من مضاعفات 3.'],
+['🪞','Mirror me','قلّدني','Face a partner. One leads slow movements, the other copies. Swap after 30 seconds.','قابل زميلك؛ أحدكما يتحرك ببطء والآخر يقلّده. تبادلا بعد 30 ثانية.'],
+['🔤','Alphabet chain','سلسلة الحروف','Around the room, each student says a word starting with the next letter of the alphabet.','يقول كل طالب كلمة تبدأ بالحرف التالي من الحروف الأبجدية.'],
+['🧘','Seated reset','إعادة ضبط','Sit tall, close your eyes and listen to the sounds around you for 30 seconds. Name three.','اجلس مستقيمًا وأغمض عينيك واستمع للأصوات 30 ثانية، ثم سمِّ ثلاثة منها.'],
+['🙋','Would you rather?','ماذا تفضّل؟','Stand up for option A, stay seated for option B: "Read a book or watch a film?"','قف للخيار الأول واجلس للثاني: «تقرأ كتابًا أم تشاهد فيلمًا؟»'],
+['🧠','Brain gym cross-over','تمرين التقاطع','Touch your right hand to your left knee, then left hand to right knee. Keep a steady rhythm.','المس ركبتك اليسرى بيدك اليمنى ثم العكس، بإيقاع ثابت.'],
+['🔁','Word switch','بدّل الكلمة','The teacher says a word; students say its opposite as fast as they can.','يقول المعلم كلمة، ويقول الطلاب عكسها بأسرع ما يمكن.'],
+['🤝','Silent line-up','الاصطفاف الصامت','Without speaking, line up by birthday month (January to December).','دون كلام، اصطفّوا حسب شهر الميلاد من يناير إلى ديسمبر.']];
+let kI=-1,kIv=null;
+const kSet=()=>{const b=BB[kI];$('#kIc').textContent=b[0];$('#kName').innerHTML=esc(b[1])+' · <span dir="rtl">'+esc(b[2])+'</span>';$('#kDo').innerHTML=esc(b[3])+'<br><span dir="rtl">'+esc(b[4])+'</span>';$('#kT').textContent=''};
+$('#kGo').onclick=()=>{clearInterval(kIv);let n;do{n=rnd(BB.length)}while(n===kI&&BB.length>1);kI=n;kSet()};
+$('#kStart').onclick=()=>{if(kI<0){$('#kGo').onclick()}clearInterval(kIv);let t=60;$('#kT').textContent=t;kIv=setInterval(()=>{t--;$('#kT').textContent=t>0?t:'Back to work! · عودة للعمل';if(t<=0){clearInterval(kIv);tone(880,.25);tone(1320,.3,.3)}},1000)};
+})();
+</script>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden><div class="gbox">
 <div class="gb gb1"><h2 id="gTitle">Welcome to Smart Students Hub 👋</h2><p class="ar"><b>مرحبًا بك في منصة Smart Students Hub</b></p>
 <p style="font-size:.88rem">Please register once to open the free resources. It takes 20 seconds. · <bdi dir="rtl">سجّل مرة واحدة لفتح الموارد المجانية، يستغرق ذلك 20 ثانية.</bdi></p></div>
 <div class="gb gb2"><label class="l" for="gName">Your full name · اسمك الكامل</label><input type="text" id="gName" autocomplete="name" maxlength="80"></div>
