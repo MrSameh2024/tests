@@ -215,11 +215,10 @@ textarea#summary{min-height:120px;font-size:.85rem;font-family:ui-monospace,mono
 <p class="ar" style="margin:2px 0 0;font-size:.9rem">يحتاجها المعلم ليرسل لك ملاحظاته على الكتابة. الحقول المعلَّمة بـ * إلزامية.</p>
 <div class="g"><label class="f" for="sname">Name · الاسم *<input type="text" id="sname" autocomplete="name" required></label>
 <label class="f" for="sclass">Class · الصف/الشعبة *<input type="text" id="sclass" placeholder="e.g. 12-3" required></label>
-<label class="f" for="sshEmail">Email · البريد الإلكتروني<input type="email" id="sshEmail" autocomplete="email" placeholder="name@example.com" inputmode="email"></label>
-<label class="f" for="sshPhone">Mobile / WhatsApp · الجوال / واتساب<input type="tel" id="sshPhone" autocomplete="tel" placeholder="+974 5xxx xxxx" inputmode="tel"></label></div>
-<p class="or">* Give at least ONE: email or mobile. · أدخل واحدًا على الأقل: البريد أو الجوال.</p>
+<label class="f" for="sshEmail">Email (optional) · البريد الإلكتروني (اختياري)<input type="email" id="sshEmail" autocomplete="email" placeholder="name@example.com" inputmode="email"></label>
+</div>
 <div class="hp" aria-hidden="true"><label>Website<input type="text" id="sshWebsite" tabindex="-1" autocomplete="off"></label></div>
-<label class="cons"><input type="checkbox" id="sshConsent"><span>I agree to send my name, class, contact details, answers and writing to my teacher, Mr Sameh Soliman (Smart Students Hub), for marking and feedback. They are kept private and never published or shared. *<span class="ar" style="display:block;margin-top:4px">أوافق على إرسال اسمي وصفي وبيانات التواصل وإجاباتي وكتابتي إلى معلمي أ. سامح سليمان (Smart Students Hub) للتصحيح والتغذية الراجعة. تبقى البيانات خاصة ولا تُنشر ولا تُشارك مع أحد.</span></span></label>
+<label class="cons"><input type="checkbox" id="sshConsent"><span>I agree to send my name, class, email (if provided), answers and writing to my teacher, Mr Sameh Soliman (Smart Students Hub), for marking and feedback. They are kept private and never published or shared. *<span class="ar" style="display:block;margin-top:4px">أوافق على إرسال اسمي وصفي وبريدي الإلكتروني إن أدخلته وإجاباتي وكتابتي إلى معلمي أ. سامح سليمان (Smart Students Hub) للتصحيح والتغذية الراجعة. تبقى البيانات خاصة ولا تُنشر ولا تُشارك مع أحد.</span></span></label>
 <p class="auto" style="margin:10px 0 0;font-size:.88rem;font-weight:700;color:#1a6b3c">📨 When you press Check, your result is sent to your teacher automatically. <span class="ar" style="display:block">📨 عند الضغط على Check تُرسل نتيجتك إلى معلمك تلقائيًا.</span></p>
 <div class="err" id="sshErr" role="alert"></div></div>
   </header>
@@ -545,29 +544,25 @@ window.__test={norm,okAny,VERBS,REWRITE};
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwXKby0ftvHXqoNyYouxh4vStgiiCWyZ52CWmexbtyLoDfPSok7HcYDTa41PWIbVXoJ_A/exec";
 const $=id=>document.getElementById(id);
 const FAKE=/^(test|asdf|aaa+|abc|example|qwerty|none|no|x+)@|@(test|example|mail)\.(com|net)$/i;
-function cleanPhone(p){return String(p||'').replace(/[\s\-()]/g,'')}
-function phoneOk(p){p=cleanPhone(p);return /^(\+|00)?\d{8,15}$/.test(p)}
 function emailOk(e){e=String(e||'').trim();return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e)&&!FAKE.test(e)}
 window.sshValidate=function(nameId,classId){
-  const n=$(nameId),c=$(classId),em=$('sshEmail'),ph=$('sshPhone'),cs=$('sshConsent'),err=$('sshErr');const msgs=[];
-  [n,c,em,ph].forEach(x=>x&&x.classList.remove('bad'));
+  const n=$(nameId),c=$(classId),em=$('sshEmail'),cs=$('sshConsent'),err=$('sshErr');const msgs=[];
+  [n,c,em].forEach(x=>x&&x.classList.remove('bad'));
   const words=(n.value.trim().match(/[^\s]+/g)||[]).filter(w=>/[A-Za-z\u0600-\u06FF]/.test(w));
   if(words.length<1){n.classList.add('bad');msgs.push('Write your name. · اكتب اسمك.')}
   if(!c.value.trim()){c.classList.add('bad');msgs.push('Write your class. · اكتب صفك.')}
-  const e=em.value.trim(),p=ph.value.trim();
+  const e=em.value.trim();
   if(e&&!emailOk(e)){em.classList.add('bad');msgs.push('Check your email address. · تحقق من البريد الإلكتروني.')}
-  if(p&&!phoneOk(p)){ph.classList.add('bad');msgs.push('Check your mobile number (8 digits for Qatar). · تحقق من رقم الجوال.')}
-  if(!e&&!p){em.classList.add('bad');ph.classList.add('bad');msgs.push('Give your email or mobile number. · أدخل البريد أو رقم الجوال.')}
   if(!cs.checked)msgs.push('Tick the agreement box. · ضع علامة على الموافقة.');
   err.innerHTML=msgs.join('<br>');
   if(msgs.length){$('sshDet').scrollIntoView({block:'center'});return false}
   return true;
 };
-window.sshLock=function(on){['sshEmail','sshPhone','sshConsent'].forEach(id=>{const x=$(id);if(x)x.disabled=on})};
+window.sshLock=function(on){['sshEmail','sshConsent'].forEach(id=>{const x=$(id);if(x)x.disabled=on})};
 window.sshSend=function(holder,payload){
   const box=document.createElement('div');box.className='ssh-status';holder.prepend(box);
-  const em=$('sshEmail').value.trim(),ph=$('sshPhone').value.trim();
-  const body=Object.assign({type:'submission',page:location.pathname.split('/').pop()||''},payload,{email:emailOk(em)?em:'',phone:phoneOk(ph)?cleanPhone(ph):'',consent:$('sshConsent').checked===true,website:$('sshWebsite').value});
+  const em=$('sshEmail').value.trim();
+  const body=Object.assign({type:'submission',page:location.pathname.split('/').pop()||''},payload,{email:emailOk(em)?em:'',phone:'',consent:$('sshConsent').checked===true,website:$('sshWebsite').value});
   body.sid=body.sid||('S'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
   const PK='ssh-pending';
   const pend=(add)=>{try{let L=JSON.parse(localStorage.getItem(PK)||'[]').filter(x=>x&&x.body&&x.body.sid!==body.sid&&Date.now()-x.t<14*864e5);if(add)L.push({t:Date.now(),url:location.pathname,body:body});localStorage.setItem(PK,JSON.stringify(L))}catch(e){}};
@@ -607,39 +602,12 @@ window.sshSend=function(holder,payload){
  new MutationObserver(tryClick).observe(document.documentElement,{childList:true,subtree:true});})();
 })();
 </script>
-</html><div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden><div class="gbox">
-<div class="gb gb1"><h2 id="gTitle">Welcome to Smart Students Hub 👋</h2><p class="ar"><b>مرحبًا بك في منصة Smart Students Hub</b></p>
-<p style="font-size:.88rem">Please register once to open the free resources. It takes 20 seconds. · <bdi dir="rtl">سجّل مرة واحدة لفتح الموارد المجانية، يستغرق ذلك 20 ثانية.</bdi></p></div>
-<div class="gb gb2"><label class="l" for="gName">Your full name · اسمك الكامل</label><input type="text" id="gName" autocomplete="name" maxlength="80"></div>
-<div class="gb gb3"><span class="l">I am a… · أنا</span>
-<div class="groles" role="radiogroup" aria-label="I am a"><label><input type="radio" name="gRole" value="Teacher"><span><i>👩‍🏫</i>Teacher<br>معلم</span></label><label><input type="radio" name="gRole" value="Student"><span><i>🎓</i>Student<br>طالب</span></label><label><input type="radio" name="gRole" value="Parent"><span><i>👨‍👩‍👧</i>Parent<br>ولي أمر</span></label></div><div id="gClassBox" hidden><label class="l" for="gClass" style="margin-top:8px">Class · الصف <small>(any form, e.g. 12-3 · بأي صيغة)</small></label><input type="text" id="gClass" maxlength="30" placeholder="12-3"></div></div>
-<div class="gb gb4"><label class="l" for="gEmail">Email or mobile · البريد الإلكتروني أو الجوال</label><input type="text" id="gEmail" autocomplete="email" maxlength="120" placeholder="name@example.com  ·  +974 5xxx xxxx"><small style="display:block;margin-top:4px">Write one of them only. · اكتب أحدهما فقط.</small></div>
-<input type="text" class="hp" id="gWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="gb gb5"><div class="ok"><span><small style="display:block">🔒 Your details stay private and are used only to document how these free resources are used.</small><small dir="rtl" style="display:block;text-align:right">بياناتك محفوظة بخصوصية، وتُستخدم فقط لتوثيق الاستفادة من الموارد المجانية.</small></span></div>
-<button type="button" id="gSend">Enter · دخول</button><div class="gmsg" id="gMsg" aria-live="polite"></div></div></div></div><script>(function(){const EP='https://script.google.com/macros/s/AKfycbwXKby0ftvHXqoNyYouxh4vStgiiCWyZ52CWmexbtyLoDfPSok7HcYDTa41PWIbVXoJ_A/exec',PAGE='module-test-4',$=s=>document.getElementById(s);
-const EOK=e=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e||''),POK=p=>/^\+?[0-9 ]{8,16}$/.test(p||'');
-let r={};try{r=JSON.parse(localStorage.getItem('ssh_reg')||'{}')||{}}catch(e){}
-let reg=false;try{reg=localStorage.getItem('ssh_registered')==='1'}catch(e){}try{if(sessionStorage.getItem('ssh_registered')==='1')reg=true}catch(e){}
-if(reg&&!EOK(r.email)&&!POK(r.phone))reg=false; // email is now required: ask older registrations once more
-const pre=()=>{[['sshName',r.name],['sshEmail',r.email],['sshPhone',r.phone]].forEach(([id,v])=>{const el=$(id);if(el&&v&&!el.value){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}})};
-const logUse=()=>{try{const d=new Date().toISOString().slice(0,10),k='ssh_use_'+PAGE;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d)}catch(e){}
- try{fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'use',name:r.name||'',role:r.role||'',email:r.email||'',phone:r.phone||'',page:PAGE,ref:location.pathname.split('/').pop()}),keepalive:true}).catch(()=>{})}catch(e){}};
-const after=()=>{pre();logUse();if(typeof window.SSH_AFTER_GATE==='function')window.SSH_AFTER_GATE()};
-if(reg){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',after);else after();return}
-const g=$('gate');g.hidden=false;document.body.classList.add('gated');
-if(r.name)$('gName').value=r.name;if(r.email||r.phone)$('gEmail').value=r.email||r.phone;if(r.cls)$('gClass').value=r.cls;const syncCls=()=>{$('gClassBox').hidden=(document.querySelector('input[name=gRole]:checked')||{}).value!=='Student'};document.querySelectorAll('input[name=gRole]').forEach(x=>x.addEventListener('change',syncCls));syncCls();if(r.role){const x=document.querySelector('input[name=gRole][value="'+r.role+'"]');if(x)x.checked=true}
-setTimeout(()=>(r.name?$('gEmail'):$('gName')).focus(),50);
-const open=()=>{try{localStorage.setItem('ssh_registered','1');localStorage.setItem('ssh_reg',JSON.stringify(r))}catch(e){}try{sessionStorage.setItem('ssh_registered','1')}catch(e){}g.hidden=true;document.body.classList.remove('gated');after()};
-const msg=t=>{$('gMsg').textContent=t};
-$('gSend').onclick=()=>{const name=$('gName').value.trim().replace(/\s+/g,' '),role=(document.querySelector('input[name=gRole]:checked')||{}).value,c=$('gEmail').value.trim(),email=EOK(c)?c.toLowerCase():'',phone=email?'':c.replace(/[^0-9+ ]/g,'').trim(),cls=role==='Student'?$('gClass').value.trim():'';
- if(name.length<2)return msg('Please write your name. · اكتب اسمك.');if(!role)return msg('Choose: teacher, student or parent. · اختر: معلم أو طالب أو ولي أمر.');
- if(!email&&!POK(phone))return msg('Write your email or mobile number. · اكتب بريدك الإلكتروني أو رقم جوالك.');if(role==='Student'&&!cls)return msg('Write your class. · اكتب صفك.');
- 
- 
- r={name,role,email,phone,cls};try{if(cls)localStorage.setItem('ssh_class',cls);localStorage.setItem('ssh_name',name)}catch(e){}$('gSend').disabled=true;msg('');$('gSend').textContent='… ';
- const ctl=new AbortController();setTimeout(()=>ctl.abort(),12000);
- fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'register',name,role,email,phone,consent:true,page:PAGE,website:$('gWeb').value}),redirect:'follow',signal:ctl.signal})
-  .then(x=>x.json()).then(d=>{if(d&&d.ok)open();else{$('gSend').disabled=false;$('gSend').textContent='Enter · دخول';msg('Please check your details. · راجع بياناتك من فضلك.')}})
-  .catch(()=>open()); // never lock visitors out if the connection fails
-};})();</script><script src="ssh-quickstart.js?v=5"></script>
-
+<dialog class="gate" id="gate" aria-labelledby="gTitle" hidden style="margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;box-sizing:border-box">
+<form class="gbox" id="sshStudentRegistration">
+<div class="gb gb1"><h2 id="gTitle">Register to start · سجّل للبدء</h2></div>
+<div class="gb gb2"><label class="l" for="gName">Name · الاسم *</label><input id="gName" autocomplete="name" maxlength="80" required></div>
+<div class="gb gb3"><label class="l" for="gClass">Class · الصف/الشعبة *</label><input id="gClass" placeholder="12-3" maxlength="30" required></div>
+<div class="gb gb4"><label class="l" for="gEmail">Email (optional) · البريد الإلكتروني (اختياري)</label><input type="email" id="gEmail" autocomplete="email" maxlength="120"></div>
+<div class="gb gb5"><button type="submit" id="gSend">Start · ابدأ</button></div>
+</form></dialog><script src="ssh-g11-registration.js?v=2"></script><script src="ssh-quickstart.js?v=7"></script>
+</html>
