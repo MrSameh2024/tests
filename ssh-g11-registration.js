@@ -1,12 +1,12 @@
-// Registration is stored separately for each Grade 11 revision or test page.
+// Registration is stored separately for each revision or test page.
 (function () {
   const byId = id => document.getElementById(id);
   const gate = byId('gate');
-  const form = byId('g11Registration');
-  const key = 'ssh:g11-registration:' + location.pathname;
+  const form = byId('sshStudentRegistration') || byId('g11Registration');
+  const key = (form.id === 'g11Registration' ? 'ssh:g11-registration:' : 'ssh:student-registration:') + location.pathname;
   const fields = [
-    [byId('gName'), byId('sshName')],
-    [byId('gClass'), byId('sshClass')],
+    [byId('gName'), byId('sshName') || byId('student') || byId('sname')],
+    [byId('gClass'), byId('sshClass') || byId('sclass')],
     [byId('gEmail'), byId('sshEmail')]
   ];
   let saved;
