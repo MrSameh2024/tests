@@ -28,6 +28,8 @@
     document.head.appendChild(css);
   })();
 
+  var grade11Registration = !!$('g11Registration');
+
   // easier details box: one "email or mobile" field, no tick box, class only for students
   function simplify() {
     var det = $('sshDet');
@@ -65,6 +67,7 @@
     classForRole();
   }
   function classForRole() {
+    if (grade11Registration) return;
     var reg = {}; try { reg = JSON.parse(get('ssh_reg') || '{}') || {}; } catch (e) {}
     var cl = $('sshClass') || $('sclass');
     var ping = function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
@@ -89,19 +92,19 @@
         phoneEl = $('sshPhone'), consentEl = $('sshConsent');
 
     var fire = function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
-    [[nameEl, get('ssh_name') || reg.name], [classEl, get('ssh_class')], [emailEl, reg.email], [phoneEl, reg.phone]]
+    if (!grade11Registration) [[nameEl, get('ssh_name') || reg.name], [classEl, get('ssh_class')], [emailEl, reg.email], [phoneEl, reg.phone]]
       .forEach(function (p) { if (p[0] && p[1] && !p[0].value) { p[0].value = p[1]; fire(p[0]); } });
     if (consentEl && !consentEl.checked && get('ssh_consent') === '1') { consentEl.checked = true; fire(consentEl); }
 
     // remember for next time (this browser only)
-    if (nameEl) nameEl.addEventListener('change', function () { set('ssh_name', nameEl.value.trim()); });
-    if (classEl) classEl.addEventListener('change', function () { set('ssh_class', classEl.value.trim()); });
+    if (!grade11Registration && nameEl) nameEl.addEventListener('change', function () { set('ssh_name', nameEl.value.trim()); });
+    if (!grade11Registration && classEl) classEl.addEventListener('change', function () { set('ssh_class', classEl.value.trim()); });
     if (consentEl) consentEl.addEventListener('change', function () { set('ssh_consent', consentEl.checked ? '1' : ''); });
 
     // slim "ready" bar
     var ready = function () {
       return nameEl && nameEl.value.trim() && classEl && classEl.value.trim() &&
-        ((emailEl && emailEl.value.trim()) || (phoneEl && phoneEl.value.trim())) && consentEl && consentEl.checked;
+        (grade11Registration || (emailEl && emailEl.value.trim()) || (phoneEl && phoneEl.value.trim())) && consentEl && consentEl.checked;
     };
 
     var bar = document.createElement('div');
