@@ -58,11 +58,20 @@ def run(mobile, fail_first):
             route.fulfill(status=200, content_type='application/json', body=json.dumps({'ok': True, 'ref': 'TEST-123'}))
         ctx.route('**/script.google.com/**', endpoint)
         ctx.route(lambda u: not u.startswith(base) and 'script.google.com' not in u, lambda r: r.abort())
-        ctx.add_init_script("try{localStorage.setItem('ssh_registered','1');localStorage.setItem('ssh_reg',JSON.stringify({name:'Test Student',email:'student.test@school.qa',role:'student'}))}catch(e){}")
         pg = ctx.new_page()
         pg.on('pageerror', lambda e: errors.append(str(e)))
         pg.goto(base + 'g11-advanced.html?t=1&mock=1'); pg.wait_for_selector('#q3')
         tag = 'mobile' if mobile else 'desktop'
+        check(f'[{tag}] registration opens before answering', pg.locator('#gate').is_visible())
+        check(f'[{tag}] registration has no mobile field', pg.locator('input[type=tel]').count() == 0)
+        pg.fill('#gName', 'Test Student')
+        pg.click('#gSend')
+        check(f'[{tag}] class is required', pg.locator('#gate').is_visible())
+        pg.fill('#gClass', '11/7')
+        if not mobile:
+            pg.fill('#gEmail', 'student.test@school.qa')
+        pg.click('#gSend')
+        pg.wait_for_selector('#gate', state='hidden')
         # fill answers
         for k, v in ANSWERS.items(): pg.fill('#' + k, v)
         for k, v in RADIOS.items(): pg.check('input[name="%s"][value="%d"]' % (k, v))
@@ -74,10 +83,6 @@ def run(mobile, fail_first):
         check(f'[{tag}] autosave: text answers restored after reload', pg.input_value('#rw1') == ANSWERS['rw1'])
         check(f'[{tag}] autosave: radio choices restored after reload', pg.is_checked('input[name="g0"][value="2"]'))
         check(f'[{tag}] autosave: writing restored after reload', pg.input_value('#essay').startswith('Microplastics'))
-        # registration + check
-        # the details box is folded by ssh-quickstart.js for registered students: fill it the way the autofill does
-        pg.evaluate("""(()=>{const set=(id,v)=>{const e=document.getElementById(id);if(e){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}};
-          set('sshName','Test Student');set('sshClass','11/7');set('sshEmail','student.test@school.qa');const c=document.getElementById('sshConsent');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}})()""")
         pg.click('#checkBtn'); pg.click('#yesBtn'); pg.wait_for_selector('#result:not(.hidden)')
         fbt = lambda i: pg.inner_text('#' + i + 'fb')
         check(f'[{tag}] spelling-tolerant reading answer accepted with a note', 'Correct' in fbt('q3') and 'plankten' in fbt('q3'), fbt('q3'))
@@ -112,6 +117,8 @@ def run(mobile, fail_first):
         check(f'[{tag}] exactly one submission reached the (intercepted) endpoint', len(sent) == 1, len(sent))
         if sent:
             d = sent[0]
+            check(f'[{tag}] no phone is sent; email is optional',
+                  not d.get('phone') and d.get('email') == ('' if mobile else 'student.test@school.qa'))
             check(f'[{tag}] payload score/max', d.get('score') == 30 and d.get('max') == 34, (d.get('score'), d.get('max')))
             check(f'[{tag}] payload marks teacher review for Q8.1', 'Q8: 1) enviromental [TEACHER REVIEW' in d.get('answers', ''), d.get('answers', '')[:400])
             check(f'[{tag}] payload carries the essay for teacher marking', d.get('essay', '').startswith('Microplastics'))
