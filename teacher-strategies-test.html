@@ -265,11 +265,17 @@ const L='ABCD';let T=+(new URLSearchParams(location.search).get('t')||0);
 const KEY='ssh_ts_v1';let H={};try{H=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function menu(){const IC=['🤝','🧠','🎯','🔍','🗣️'];$('#menu').innerHTML=TS_TESTS.map((t,i)=>{const r=H['t'+(i+1)];return `<a class="tcard c${i+1}${T===i+1?' on':''}" href="?t=${i+1}"${T===i+1?' aria-current="true"':''}><div class="tc-head"><span class="tc-num">Test ${i+1}</span><span class="tc-ic" aria-hidden="true">${IC[i]||'📘'}</span></div><b class="tc-en">${esc(t[0])}</b><small class="tc-ar" dir="rtl">${esc(t[1])}</small><ul class="tc-chips">${TS.filter(s=>s.t===i).map(s=>`<li>${esc(s.name.split(' (')[0])}</li>`).join('')}</ul><div class="tc-foot">${r!=null?`<i>Last score · آخر نتيجة: ${r}%</i>`:`<span>20 questions · <bdi dir="rtl">20 سؤالًا</bdi></span>`}<strong>${T===i+1?'Selected ✓':'Start →'}</strong></div></a>`}).join('')}
 menu();
-if(!T){$('#test').innerHTML='';return}
+if(!Number.isInteger(T)||T<1||T>TS_TESTS.length)return;
 const strs=TS.filter(s=>s.t===T-1);let n=0;
 $('#test').innerHTML=`<section class="card"><div class="parthead"><h2>Test ${T} · ${esc(TS_TESTS[T-1][0])}</h2><span class="marks">20 questions</span></div><p class="ar">${esc(TS_TESTS[T-1][1])}</p>`+
- strs.map((s,si)=>`<h3 class="sh">${si+1}. ${esc(s.name)} <small dir="rtl">${esc(s.ar)}</small></h3>`+s.qs.map((q,qi)=>{n++;const id=`q${si}_${qi}`;return `<div class="q" id="${id}"><p style="margin:0 0 4px"><b>${n}.</b> ${esc(q.q)}</p>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="${id}" value="${j}"><span><b>${L[j]}</b> ${esc(o)}</span></label>`).join('')}<div class="fbx" id="f${id}"></div></div>`}).join('')).join('')+
+ strs.map((s,si)=>`<h3 class="sh">${si+1}. ${esc(s.name)} <small dir="rtl">${esc(s.ar)}</small></h3>`+s.qs.map((q,qi)=>{n++;const id=`q${si}_${qi}`;return `<div class="q" id="${id}"${n===1?' tabindex="-1"':''}><p style="margin:0 0 4px"><b>${n}.</b> ${esc(q.q)}</p>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="${id}" value="${j}"><span><b>${L[j]}</b> ${esc(o)}</span></label>`).join('')}<div class="fbx" id="f${id}"></div></div>`}).join('')).join('')+
  `<div class="actions" style="position:static;flex-wrap:wrap"><button type="button" class="btn" id="sub">Submit and see feedback · سلّم وشاهد النتيجة</button> <span class="mute" id="left"></span></div></section><section id="res"></section>`;
+// The registration gate calls this for returning users and after a new registration.
+window.SSH_AFTER_GATE=()=>{
+ const firstQuestion=$('#q0_0');
+ firstQuestion.focus({preventScroll:true});
+ firstQuestion.scrollIntoView({block:'start',behavior:'instant'});
+};
 const upd=()=>{$('#left').textContent=$$('#test input:checked').length+' / 20 answered'};$$('#test input').forEach(e=>e.onchange=upd);upd();
 const lvl=p=>p>=85?['Expert','خبير','#1a7f4b']:p>=70?['Proficient','متمكن','#1e6fd9']:p>=50?['Developing','في تطور','#e8a317']:['Beginning','مبتدئ','#b3261e'];
 const scholar=c=>'https://scholar.google.com/scholar?q='+encodeURIComponent(c.split('.').slice(0,3).join('.'));
